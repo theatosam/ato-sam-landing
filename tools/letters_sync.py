@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FEED = "https://theatosam.substack.com/feed"
 UA = "theatosam.com letters sync"
-COUNT = 3
+COUNT = 9  # Dan Koe pattern: the letters fill the page (Ato, 2026-12-01)
 COVER_W, COVER_H = 640, 360
 MAX_BYTES = 40 * 1024
 BEGIN = "<!-- BEGIN LETTERS"
