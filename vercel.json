@@ -25,6 +25,11 @@
       "permanent": true
     },
     {
+      "source": "/labs",
+      "destination": "https://theautonomylabs.com/",
+      "permanent": true
+    },
+    {
       "source": "/autonomous-mode.",
       "destination": "/autonomous-mode",
       "permanent": true

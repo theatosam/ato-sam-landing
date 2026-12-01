@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ato Sam | Websites, Google profiles and follow-up systems</title>
-<meta name="description" content="Ato Sam writes a weekly letter on building a one-person business and builds websites, Google profiles and follow-up systems for small businesses and consultants.">
+<title>Ato Sam | Build Strength. Build Wealth. Live on Your Terms.</title>
+<meta name="description" content="Ato Sam writes Autonomy Architect, a Sunday letter on building strength, building wealth and living on your own terms. He runs Autonomy Labs and documents it in Firm of One.">
 <link rel="canonical" href="https://theatosam.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0c1a33">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Ato Sam">
-<meta property="og:title" content="Ato Sam | Websites, Google profiles and follow-up systems">
-<meta property="og:description" content="A weekly letter on building a one-person business, and Autonomy Labs: websites, Google profiles and follow-up systems.">
+<meta property="og:title" content="Ato Sam | Build Strength. Build Wealth. Live on Your Terms.">
+<meta property="og:description" content="Ato Sam writes Autonomy Architect, a Sunday letter on building strength, building wealth and living on your own terms. He runs Autonomy Labs and documents it in Firm of One.">
 <meta property="og:url" content="https://theatosam.com/">
 <meta property="og:image" content="https://theatosam.com/autonomous-mode/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -63,7 +63,7 @@
         {
           "@type": "Service",
           "name": "Autonomy Labs: websites and Google profiles",
-          "url": "https://theatosam.com/labs",
+          "url": "https://theautonomylabs.com/",
           "description": "A first version of your website built before you pay for it, plus Google profile set-up, for small businesses and independent consultants.",
           "provider": {
             "@id": "https://theatosam.com/#ato"
@@ -449,6 +449,17 @@ a.case:hover .frame { transform: translateY(-3px); }
 .case h3 { font-family: var(--serif); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.012em; line-height: 1.15; }
 .case p { color: var(--muted); font-size: 0.92rem; margin-top: -8px; }
 @media (max-width: 900px) { .cases { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 360px) { .letter-cta .btn, .cta .btn { white-space: normal; text-align: center; padding: 10px 18px; } }
+.card-link { color: inherit; text-decoration: none; }
+.card-link .pic { transition: transform 300ms var(--ease); }
+.card-link:hover .pic { transform: translateY(-3px); }
+.card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 16px; }
+.pic.fo { display: grid; align-content: center; justify-items: start; gap: 10px; padding: clamp(24px, 4vw, 48px); background: linear-gradient(160deg, var(--surface), var(--deep)); }
+.fo-k { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.fo-t { font-family: var(--serif); font-weight: 800; font-size: clamp(2.4rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -0.02em; }
+.fo-t em { font-weight: 500; font-style: italic; color: var(--accent); }
+.fo-s { color: var(--muted); font-size: 0.95rem; max-width: 30ch; }
+.all { display: flex; justify-content: center; margin-top: clamp(28px, 4vw, 48px); }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -458,18 +469,16 @@ a.case:hover .frame { transform: translateY(-3px); }
     <div class="bar">
       <a class="brand" href="/">Ato Sam</a>
       <nav aria-label="Primary">
-        <a href="/labs">Autonomy Labs</a>
-        <a href="#letters">Letters</a>
-        <a href="#about">About</a>
+        <a href="#letters">Read the letters</a>
       </nav>
     </div>
   </header>
   <main class="hero solo center wrap">
     <div class="copy">
       <div class="eyebrow wide">Ato Sam</div>
-      <h1>Build a business that follows up with every lead.</h1>
-      <p class="lede">Every Sunday I send one letter on what I built, tested and decided that week. For independent consultants and small business owners.</p>
-      <div class="letter-cta"><a class="btn primary" href="/letters" target="_blank" rel="noopener">Get the weekly letter on Substack <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <h1>Build Strength. Build Wealth. Live on <em>Your Terms.</em></h1>
+      <p class="lede">Every Sunday I send one letter on what I&rsquo;m building, learning and deciding on the way to a life on my own terms.</p>
+      <div class="letter-cta"><a class="btn primary" href="/letters" target="_blank" rel="noopener">Get the Sunday letter <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       <p class="fine">Free. One email a week.</p>
     </div>
   </main>
@@ -477,51 +486,21 @@ a.case:hover .frame { transform: translateY(-3px); }
 
 <div class="rest">
   <div class="wrap">
-    <section class="section" id="start" style="padding-top: 8px;">
-      <div class="head center-head"><div class="eyebrow wide">Autonomy Labs</div><h2>Get found, get followed up</h2></div>
+    <section class="section" id="building" style="padding-top: 8px;">
+      <div class="head center-head"><div class="eyebrow wide">What I&rsquo;m building</div><h2>Two things, built in the open</h2></div>
       <div class="res">
-        <article class="panel">
-          <div class="pic" aria-hidden="true">
-            <figure class="shot browser"><div class="chrome"><b></b><b></b><b></b></div><div class="view"><img src="/assets/img/work-rox-desk.webp" srcset="/assets/img/work-rox-desk-640.webp 640w, /assets/img/work-rox-desk.webp 1200w" sizes="(max-width: 900px) 90vw, 560px" width="1200" height="573" alt="" decoding="async"></div></figure>
-            <figure class="shot phone"><img src="/assets/img/work-rox-mob.webp" width="448" height="908" alt="" decoding="async"></figure>
-          </div>
-          <h3>See your new website before you pay for it.</h3>
-          <p>I build a first version of your site, you look at it, and you pay once you like it.</p>
-          <a class="go" href="/labs">See websites <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-        <!-- BEGIN FREE-PROFILE-CARD (swap: delete this block and uncomment the paid card below) -->
-        <article class="panel">
-          <div class="pic" aria-hidden="true">
-            <img class="fill" src="/assets/img/profile-example.webp" width="1000" height="625" alt="" decoding="async">
-          </div>
-          <h3>Get your Google profile set up free.</h3>
-          <p>I claim, verify and put right your business profile, so people who search for you find the right phone number and hours. No charge.</p>
-          <a class="go" href="mailto:ato@theatosam.com?subject=Free%20Google%20profile">Message me about your profile <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-        <!-- END FREE-PROFILE-CARD -->
-        <!-- PAID-PROFILE-CARD (kept ready, not live)
-        <article class="panel">
-          <div class="pic" aria-hidden="true">
-            <img class="fill" src="/assets/img/profile-example.webp" width="1000" height="625" alt="" decoding="async">
-          </div>
-          <h3>Get your Google profile set up, $150.</h3>
-          <p>I claim, verify and put right your business profile, so people who search for you find the right phone number and hours. A one-time fee.</p>
-          <a class="go" href="mailto:ato@theatosam.com?subject=Google%20profile%20set-up">Message me about your profile <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-        -->
-      </div>
-      <div class="work">
-        <div class="eyebrow wide">Recent work</div>
-        <div class="cases">
-          <div class="case">
-            <div class="frame"><div class="chrome"><b></b><b></b><b></b></div><img src="/assets/img/work-rox-desk-640.webp" width="640" height="306" alt="Rox Consult home page" loading="lazy"></div>
-            <h3>Rox Consult</h3><p>Travel packages, Ghana. Trips planned on WhatsApp.</p>
-          </div>
-          <a class="case" href="https://www.feedingforchrist.org" target="_blank" rel="noopener">
-            <div class="frame"><div class="chrome"><b></b><b></b><b></b></div><img src="/assets/img/work-ffc-640.webp" width="640" height="360" alt="Feeding for Christ Missions home page" loading="lazy"></div>
-            <h3>Feeding for Christ Missions</h3><p>Charity, Accra. Gifts by MoMo and partner sign-ups.</p>
-          </a>
-        </div>
+        <a class="panel card-link" href="https://theautonomylabs.com/" target="_blank" rel="noopener">
+          <div class="pic"><img class="fill" style="object-position: left top" src="/assets/img/card-labs.webp?v=2" width="1200" height="630" alt="The Autonomy Labs home page" loading="lazy" decoding="async"></div>
+          <h3>Autonomy Labs</h3>
+          <p>My business. I help local businesses get found and chosen on Google, and they see the work before they pay.</p>
+          <span class="go">Visit Autonomy Labs <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="panel card-link" href="https://theatosam.substack.com/" target="_blank" rel="noopener">
+          <div class="pic fo" aria-hidden="true"><span class="fo-k">Series</span><span class="fo-t">Firm <em>of</em> One</span><span class="fo-s">One person. A million-dollar year. Every week in the open.</span></div>
+          <h3>Firm of One</h3>
+          <p>The series. Building a one-person business to a million-dollar year, a week at a time, with what worked and what didn&rsquo;t.</p>
+          <span class="go">Read the series <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -529,29 +508,51 @@ a.case:hover .frame { transform: translateY(-3px); }
       <div class="head center-head"><div class="eyebrow wide">The letters</div><h2>What I&rsquo;ve been building</h2><p class="intro">Autonomy Architect, every Sunday.</p></div>
       <!-- BEGIN LETTERS (written by tools/letters_sync.py, do not edit by hand) -->
       <div class="blog">
+        <a class="post" href="https://theatosam.substack.com/p/a-manager-offered-to-tell-his-boss" target="_blank" rel="noopener">
+          <div class="cover"><img src="/assets/img/letter-1.webp?v=dabaed2f" width="640" height="360" alt="" loading="lazy"></div>
+          <h3>A manager offered to tell his boss about my work. I asked him not to.</h3>
+          <p>On Friday I phoned four hotels and lodges about how they show up on Google, and three said yes.</p>
+          <span class="go">Read the letter</span>
+          <div class="by">Ato Sam<i>&bull;</i>29 November 2026</div>
+        </a>
         <a class="post" href="https://theatosam.substack.com/p/my-free-offer-got-4-yeses-out-of" target="_blank" rel="noopener">
-          <div class="cover"><img src="/assets/img/letter-1.webp?v=597a02b8" width="640" height="360" alt="" loading="lazy"></div>
+          <div class="cover"><img src="/assets/img/letter-2.webp?v=597a02b8" width="640" height="360" alt="" loading="lazy"></div>
           <h3>My free offer got 4 yeses out of 5. So I made it harder to say yes.</h3>
           <p>Since early November I’ve been phoning local businesses about their websites. Of the five owners and managers I’ve reached, four said yes to a free preview of what their site...</p>
           <span class="go">Read the letter</span>
           <div class="by">Ato Sam<i>&bull;</i>22 November 2026</div>
         </a>
         <a class="post" href="https://theatosam.substack.com/p/hormozi-says-pick-one-channel-im" target="_blank" rel="noopener">
-          <div class="cover"><img src="/assets/img/letter-2.webp?v=4ebe7607" width="640" height="360" alt="" loading="lazy"></div>
+          <div class="cover"><img src="/assets/img/letter-3.webp?v=4ebe7607" width="640" height="360" alt="" loading="lazy"></div>
           <h3>Hormozi says pick one channel. I&rsquo;m running three until 15 December.</h3>
           <p>Hormozi says that under a million dollars a year you pick one channel, one avatar and one product. I picked mine in October. This week I’m running three.</p>
           <span class="go">Read the letter</span>
           <div class="by">Ato Sam<i>&bull;</i>15 November 2026</div>
         </a>
         <a class="post" href="https://theatosam.substack.com/p/free-is-still-a-big-ask" target="_blank" rel="noopener">
-          <div class="cover"><img src="/assets/img/letter-3.webp?v=160ae1e6" width="640" height="360" alt="" loading="lazy"></div>
+          <div class="cover"><img src="/assets/img/letter-4.webp?v=160ae1e6" width="640" height="360" alt="" loading="lazy"></div>
           <h3>Free is still a big ask</h3>
           <p>Since 23 October I’ve offered about 173 independent consultants a free install of Autonomous Mode, the system I run my own week on.</p>
           <span class="go">Read the letter</span>
           <div class="by">Ato Sam<i>&bull;</i>8 November 2026</div>
         </a>
+        <a class="post" href="https://theatosam.substack.com/p/spam-on-day-one-1010-on-day-eight" target="_blank" rel="noopener">
+          <div class="cover"><img src="/assets/img/letter-5.webp?v=2f04a05b" width="640" height="360" alt="" loading="lazy"></div>
+          <h3>Spam on day one. 10/10 on day eight.</h3>
+          <p>Last week I asked whether cold email needs money. A week on, my answer is still yes. But you have to start somewhere, money or not.</p>
+          <span class="go">Read the letter</span>
+          <div class="by">Ato Sam<i>&bull;</i>1 November 2026</div>
+        </a>
+        <a class="post" href="https://theatosam.substack.com/p/my-assistant-gave-my-day-610-i-think" target="_blank" rel="noopener">
+          <div class="cover"><img src="/assets/img/letter-6.webp?v=66efcc6d" width="640" height="360" alt="" loading="lazy"></div>
+          <h3>My assistant gave my day 6/10. I think it&rsquo;s wrong.</h3>
+          <p>This is the first of a weekly log: what I built, tested, learned and decided. I write it on Sunday, before the new week starts, and I don’t polish it.</p>
+          <span class="go">Read the letter</span>
+          <div class="by">Ato Sam<i>&bull;</i>25 October 2026</div>
+        </a>
       </div>
       <!-- END LETTERS -->
+      <p class="all"><a class="btn glass" href="https://theatosam.substack.com/archive" target="_blank" rel="noopener">All letters <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </section>
 
     <section class="section" id="about">
@@ -559,8 +560,9 @@ a.case:hover .frame { transform: translateY(-3px); }
       <div class="about">
         <div class="photo"><img src="/assets/img/ato-sam.webp" width="440" height="440" alt="Ato Sam" loading="lazy"></div>
         <div class="body">
-          <p>I&rsquo;m Ato Sam. I write Autonomy Architect, a weekly letter on building a one-person business in the open.</p>
-          <p>I also run Autonomy Labs, where I build websites, Google profiles and follow-up systems for small businesses and independent consultants.</p>
+          <p>I&rsquo;m Ato Sam. I write Autonomy Architect, a Sunday letter on building strength, building wealth and living on your own terms.</p>
+          <p>Firm of One is the series inside it, where I document building a one-person business to a million-dollar year. Autonomy Labs is that business.</p>
+          <p>Outside the work, I train, and I&rsquo;m learning French from zero.</p>
         </div>
       </div>
     </section>
@@ -568,7 +570,7 @@ a.case:hover .frame { transform: translateY(-3px); }
     <section class="section">
       <div class="footcta">
         <h2>Get the letter on Sunday.</h2>
-        <div class="letter-cta"><a class="btn primary" href="/letters" target="_blank" rel="noopener">Get the weekly letter on Substack <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="letter-cta"><a class="btn primary" href="/letters" target="_blank" rel="noopener">Get the Sunday letter <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </section>
 
