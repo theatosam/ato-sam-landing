@@ -13,86 +13,216 @@
 <meta name="theme-color" content="#f0ebdf">
 <link rel="preload" href="/autonomous-mode/assets/fonts/spectral-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/autonomous-mode/assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!window.__rv)d.classList.remove('motion')},2500)})();</script>
 <style>
 @font-face { font-family: "Spectral"; src: url("/autonomous-mode/assets/fonts/spectral-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Spectral"; src: url("/autonomous-mode/assets/fonts/spectral-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Spectral"; src: url("/autonomous-mode/assets/fonts/spectral-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 @font-face { font-family: "Geist"; src: url("/autonomous-mode/assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Geist"; src: url("/autonomous-mode/assets/fonts/geist-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-
 :root {
-  --bg: #f0ebdf;
-  --ink: #0d251b;
-  --text: #1f3229;
-  --muted: #55605a;
-  --line: rgba(13, 37, 27, 0.14);
-  --accent-text: #836220;
-  --serif: "Spectral", Georgia, serif;
-  --sans: "Geist", -apple-system, "Segoe UI", sans-serif;
-  --gutter: clamp(20px, 5vw, 56px);
+  --bg: #f0ebdf; --ink: #0d251b; --text: #1f3229; --muted: #55605a; --line: rgba(13, 37, 27, 0.14);
+  --brass: #836220; --serif: "Spectral", Georgia, serif; --sans: "Geist", -apple-system, "Segoe UI", sans-serif;
+  --g: clamp(16px, 5vw, 56px); --out: cubic-bezier(.22, 1, .36, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+html, body { overflow-x: clip; }
 body { background: var(--bg); }
-a { color: var(--accent-text); text-underline-offset: 4px; }
-:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
-.top { padding-block: 28px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; color: var(--ink); }
-main { padding: clamp(32px, 6vw, 72px) 0 clamp(64px, 8vw, 96px); }
-h1, h2 { font-family: var(--serif); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
-h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
-h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin: 48px 0 16px; padding-top: 32px; border-top: 1px solid var(--line); }
-.date { color: var(--muted); font-size: 0.92rem; margin: 16px 0 32px; }
-p, ul { max-width: 62ch; margin-bottom: 16px; }
-ul { padding-left: 20px; }
-li { margin-bottom: 8px; }
-footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 0.9rem; color: var(--muted); }
+a { color: var(--brass); text-underline-offset: 4px; }
+a:active { opacity: .7; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--g); }
+.top { padding-block: 24px; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: inline-flex; color: var(--ink); }
+.top .here { color: var(--muted); font-size: .92rem; }
+h1, h2 { font-family: var(--serif); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.4vw, 3.9rem); line-height: 1.02; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.05; margin-bottom: 16px; }
+p { max-width: 60ch; }
+.lab { font-weight: 600; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* hero */
+.hero { padding-top: clamp(12px, 3vw, 40px); padding-bottom: clamp(48px, 7vw, 88px); }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); margin-top: 18px; max-width: 50ch; }
+.lede b { color: var(--ink); font-weight: 600; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 1px solid var(--line); list-style: none; }
+.figs li { padding: 14px 10px 0 0; border-right: 1px solid var(--line); }
+.figs li + li { padding-left: 12px; }
+.figs li:last-child { border-right: 0; }
+.figs b { display: block; font-family: var(--serif); font-weight: 800; color: var(--ink); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.figs span { display: block; margin-top: 6px; }
+.counted { color: var(--brass); margin-top: 12px; }
+.shot { margin-top: 32px; }
+.frame { border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--bg) 50% 0 / cover no-repeat; }
+.frame img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 10px; font-size: .88rem; color: var(--muted); max-width: 52ch; }
+@media (min-width: 900px) {
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; min-height: 600px; }
+  .hero .shot { margin-top: 0; margin-right: calc(-1 * var(--g) - 140px); }
+}
+
+/* sections */
+section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
+.intro { margin-bottom: 28px; }
+.loop { display: grid; gap: 32px; }
+.loop svg { width: 100%; max-width: 400px; height: auto; display: block; }
+.loop svg text { font-family: var(--sans); }
+.steps p { margin-bottom: 16px; }
+.steps b { color: var(--ink); }
+.steps .br b { color: var(--brass); }
+@media (min-width: 900px) { .loop { grid-template-columns: 400px 1fr; gap: 64px; align-items: center; } }
+
+.screens { display: grid; gap: 40px; }
+.phone-shot { max-width: 340px; }
+.pframe { aspect-ratio: 828 / 1100; overflow: hidden; }
+.pframe img { will-change: transform; }
+@media (min-width: 900px) { .screens { grid-template-columns: 300px 1fr; gap: 56px; align-items: start; } }
+.only-phone { display: block; }
+.only-wide { display: none; }
+@media (min-width: 701px) { .only-phone { display: none; } .only-wide { display: block; } }
+
+.rows { list-style: none; max-width: 760px; }
+.rows li { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); }
+.rows li:first-child { border-top: 0; padding-top: 0; }
+.rows b { color: var(--ink); font-weight: 600; }
+@media (min-width: 700px) { .rows li { grid-template-columns: 210px 1fr; gap: 24px; } }
+
+.work { list-style: none; max-width: 760px; }
+.work li { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); }
+.work li:first-child { border-top: 0; padding-top: 0; }
+.work a.name { font-weight: 600; }
+@media (min-width: 700px) { .work li { grid-template-columns: 210px 1fr; gap: 24px; } }
+.more { margin-top: 20px; }
+
+.contact p { font-size: 1.1rem; }
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: .9rem; color: var(--muted); }
 footer a { color: var(--muted); }
-.lede { font-size: 1.15rem; margin-top: 20px; }
-.num { font-family: var(--serif); font-weight: 800; color: var(--ink); }
-table { border-collapse: collapse; width: 100%; max-width: 62ch; margin-bottom: 16px; font-size: 0.95rem; }
-td { border-top: 1px solid var(--line); padding: 10px 12px 10px 0; vertical-align: top; }
-td:first-child { font-weight: 600; white-space: nowrap; }
-@media (max-width: 520px) { td { display: block; padding: 4px 0; border: 0; } tr { display: block; border-top: 1px solid var(--line); padding: 10px 0; } }
+
+/* motion: only when the head script set .motion (script running, motion allowed) */
+.motion [data-reveal] { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--out), transform .7s var(--out); transition-delay: var(--d, 0s); }
+.motion [data-reveal].in { opacity: 1; transform: none; }
+.totop { position: fixed; z-index: 5; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); border: 1px solid var(--line); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .25s var(--out), transform .35s var(--out), visibility .25s; }
+.totop.on { opacity: 1; visibility: visible; transform: none; }
+.totop:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
-<header class="wrap top"><a class="brand" href="/"><svg class="mark" width="56" height="36" role="img" aria-label="Ato Sam" viewBox="-125.1 -800.0 1613.0 1030.2"><path fill="currentColor" stroke="currentColor" stroke-width="45" stroke-linejoin="round" stroke-linecap="round" d="M-77 185Q-80 183 -86.5 175.5Q-93 168 -97.0 160.0Q-101 152 -100.5 146.0Q-100 140 -89 140Q-68 169 -30.0 162.0Q8 155 52.0 127.5Q96 100 141.5 58.5Q187 17 223.5 -24.0Q260 -65 283.5 -98.0Q307 -131 307 -142Q307 -145 299.0 -151.5Q291 -158 280.5 -165.0Q270 -172 261.0 -178.0Q252 -184 250 -187Q253 -197 269.0 -202.5Q285 -208 305.0 -212.5Q325 -217 344.5 -221.5Q364 -226 374 -233Q427 -310 466.5 -371.5Q506 -433 541.5 -492.5Q577 -552 614.0 -615.0Q651 -678 699 -757Q712 -779 720.0 -772.0Q728 -765 732.0 -738.0Q736 -711 737.0 -669.5Q738 -628 737.0 -580.0Q736 -532 733.5 -482.0Q731 -432 728.5 -390.0Q726 -348 724.5 -317.5Q723 -287 724 -278Q728 -227 729.5 -189.5Q731 -152 739.0 -120.5Q747 -89 766.5 -59.5Q786 -30 826 5Q793 16 771.5 3.5Q750 -9 736.5 -34.5Q723 -60 714.5 -93.5Q706 -127 698.5 -158.5Q691 -190 681.5 -213.5Q672 -237 656 -244Q655 -244 650.5 -244.5Q646 -245 640.5 -245.0Q635 -245 630.0 -244.5Q625 -244 623 -244Q614 -242 589.5 -236.0Q565 -230 536.0 -223.0Q507 -216 480.5 -209.0Q454 -202 442 -199Q417 -192 389.5 -167.0Q362 -142 331.5 -106.5Q301 -71 268.5 -29.0Q236 13 202.0 53.0Q168 93 133.0 127.0Q98 161 63.0 182.0Q28 203 -7.5 205.5Q-43 208 -77 185ZM465 -255Q467 -254 475.5 -254.0Q484 -254 487 -255Q505 -258 532.0 -262.0Q559 -266 586.0 -271.5Q613 -277 636.0 -284.5Q659 -292 668 -301Q668 -301 671.0 -322.0Q674 -343 678.0 -375.5Q682 -408 686.5 -447.5Q691 -487 695.0 -525.0Q699 -563 701.5 -595.5Q704 -628 705 -646Q694 -651 676.0 -620.5Q658 -590 629.5 -537.0Q601 -484 560.5 -413.5Q520 -343 465 -267ZM898 -11Q893 -13 874.5 -22.0Q856 -31 840.0 -43.0Q824 -55 817.5 -68.0Q811 -81 830 -90Q841 -80 860.5 -66.0Q880 -52 898 -45Q953 -42 1005.0 -44.5Q1057 -47 1106.5 -57.5Q1156 -68 1202.5 -89.5Q1249 -111 1293 -146Q1342 -187 1357.5 -221.5Q1373 -256 1363.5 -285.5Q1354 -315 1324.5 -340.5Q1295 -366 1254.5 -388.5Q1214 -411 1168.0 -430.5Q1122 -450 1080.0 -468.5Q1038 -487 1004.0 -505.0Q970 -523 954 -542Q950 -559 971.0 -582.0Q992 -605 1029.0 -629.5Q1066 -654 1114.0 -678.5Q1162 -703 1212.5 -723.0Q1263 -743 1310.5 -757.0Q1358 -771 1394.0 -774.5Q1430 -778 1449.0 -769.0Q1468 -760 1462 -735Q1455 -734 1426.0 -726.0Q1397 -718 1355.5 -706.0Q1314 -694 1265.5 -678.0Q1217 -662 1170.0 -644.5Q1123 -627 1083.0 -609.0Q1043 -591 1020.0 -574.0Q997 -557 994.5 -543.0Q992 -529 1021 -519Q1167 -475 1250.5 -425.5Q1334 -376 1368.0 -325.5Q1402 -275 1394.0 -226.0Q1386 -177 1350.5 -135.0Q1315 -93 1258.0 -60.5Q1201 -28 1137.5 -10.0Q1074 8 1010.5 9.0Q947 10 898 -11Z"/></svg></a></header>
-<main class="wrap">
-  <h1>Work</h1>
-  <p class="lede">I build Claude Code systems that take over repeat work and keep the knowledge behind them organised and current. Most of what I build runs my own week first. If it doesn't earn its place there, it doesn't ship.</p>
+<body id="top">
+<header class="wrap top"><a class="brand" href="/"><svg class="mark" width="56" height="36" role="img" aria-label="Ato Sam" viewBox="-125.1 -800.0 1613.0 1030.2"><path fill="currentColor" stroke="currentColor" stroke-width="45" stroke-linejoin="round" stroke-linecap="round" d="M-77 185Q-80 183 -86.5 175.5Q-93 168 -97.0 160.0Q-101 152 -100.5 146.0Q-100 140 -89 140Q-68 169 -30.0 162.0Q8 155 52.0 127.5Q96 100 141.5 58.5Q187 17 223.5 -24.0Q260 -65 283.5 -98.0Q307 -131 307 -142Q307 -145 299.0 -151.5Q291 -158 280.5 -165.0Q270 -172 261.0 -178.0Q252 -184 250 -187Q253 -197 269.0 -202.5Q285 -208 305.0 -212.5Q325 -217 344.5 -221.5Q364 -226 374 -233Q427 -310 466.5 -371.5Q506 -433 541.5 -492.5Q577 -552 614.0 -615.0Q651 -678 699 -757Q712 -779 720.0 -772.0Q728 -765 732.0 -738.0Q736 -711 737.0 -669.5Q738 -628 737.0 -580.0Q736 -532 733.5 -482.0Q731 -432 728.5 -390.0Q726 -348 724.5 -317.5Q723 -287 724 -278Q728 -227 729.5 -189.5Q731 -152 739.0 -120.5Q747 -89 766.5 -59.5Q786 -30 826 5Q793 16 771.5 3.5Q750 -9 736.5 -34.5Q723 -60 714.5 -93.5Q706 -127 698.5 -158.5Q691 -190 681.5 -213.5Q672 -237 656 -244Q655 -244 650.5 -244.5Q646 -245 640.5 -245.0Q635 -245 630.0 -244.5Q625 -244 623 -244Q614 -242 589.5 -236.0Q565 -230 536.0 -223.0Q507 -216 480.5 -209.0Q454 -202 442 -199Q417 -192 389.5 -167.0Q362 -142 331.5 -106.5Q301 -71 268.5 -29.0Q236 13 202.0 53.0Q168 93 133.0 127.0Q98 161 63.0 182.0Q28 203 -7.5 205.5Q-43 208 -77 185ZM465 -255Q467 -254 475.5 -254.0Q484 -254 487 -255Q505 -258 532.0 -262.0Q559 -266 586.0 -271.5Q613 -277 636.0 -284.5Q659 -292 668 -301Q668 -301 671.0 -322.0Q674 -343 678.0 -375.5Q682 -408 686.5 -447.5Q691 -487 695.0 -525.0Q699 -563 701.5 -595.5Q704 -628 705 -646Q694 -651 676.0 -620.5Q658 -590 629.5 -537.0Q601 -484 560.5 -413.5Q520 -343 465 -267ZM898 -11Q893 -13 874.5 -22.0Q856 -31 840.0 -43.0Q824 -55 817.5 -68.0Q811 -81 830 -90Q841 -80 860.5 -66.0Q880 -52 898 -45Q953 -42 1005.0 -44.5Q1057 -47 1106.5 -57.5Q1156 -68 1202.5 -89.5Q1249 -111 1293 -146Q1342 -187 1357.5 -221.5Q1373 -256 1363.5 -285.5Q1354 -315 1324.5 -340.5Q1295 -366 1254.5 -388.5Q1214 -411 1168.0 -430.5Q1122 -450 1080.0 -468.5Q1038 -487 1004.0 -505.0Q970 -523 954 -542Q950 -559 971.0 -582.0Q992 -605 1029.0 -629.5Q1066 -654 1114.0 -678.5Q1162 -703 1212.5 -723.0Q1263 -743 1310.5 -757.0Q1358 -771 1394.0 -774.5Q1430 -778 1449.0 -769.0Q1468 -760 1462 -735Q1455 -734 1426.0 -726.0Q1397 -718 1355.5 -706.0Q1314 -694 1265.5 -678.0Q1217 -662 1170.0 -644.5Q1123 -627 1083.0 -609.0Q1043 -591 1020.0 -574.0Q997 -557 994.5 -543.0Q992 -529 1021 -519Q1167 -475 1250.5 -425.5Q1334 -376 1368.0 -325.5Q1402 -275 1394.0 -226.0Q1386 -177 1350.5 -135.0Q1315 -93 1258.0 -60.5Q1201 -28 1137.5 -10.0Q1074 8 1010.5 9.0Q947 10 898 -11Z"/></svg></a><span class="here">Work</span></header>
 
-  <h2>The system I run on</h2>
-  <p>My working system is built on Claude Code. It stays private because it touches my inbox and my leads. Here is what it holds:</p>
-  <ul>
-    <li><span class="num">37</span> custom skills. Each one is a written procedure with a goal, checks that pass or fail, and rules that carry the reason behind them.</li>
-    <li><span class="num">141</span> Python tools, command-line scripts built stdlib-first, so the core keeps working without Claude Code.</li>
-    <li><span class="num">374</span> logged working sessions. Hooks record each session and bring up the loose ends at the start of the next one.</li>
-    <li>A friction loop. Every skill ends with a short debrief of what was slow or broke. When the same problem is flagged twice, its rule gets fixed before the next use, and a weekly audit counts the open flags.</li>
-  </ul>
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Most of what I build runs my own week first.</h1>
+        <p class="lede">I build <b>Claude Code systems</b> that take over repeat work and keep the knowledge behind them organised and current. If it doesn't earn its place in my week, it doesn't ship.</p>
+        <div data-reveal>
+          <ul class="figs">
+            <li><b data-count>37</b><span class="lab">custom skills</span></li>
+            <li><b data-count>141</b><span class="lab">Python tools</span></li>
+            <li><b data-count>375</b><span class="lab">logged sessions</span></li>
+          </ul>
+          <p class="lab counted">Counted 4 Dec 2026</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="frame" style="background-image:url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADwAQCdASoQAAoAA4BaJZQC7AEO/lvsXYAA/vPAu3rP2xYfoeVRg2tAAAA=)">
+          <picture>
+            <source media="(max-width: 700px)" srcset="/assets/work/calls-phone.webp" width="828" height="1640">
+            <img src="/assets/work/calls.webp" width="1600" height="1000" alt="Follow-up page for website sales calls: each lead's stage, last contact and due date. Lead names and next steps are blurred." fetchpriority="high">
+          </picture>
+        </div>
+        <figcaption>The follow-up page for my website sales calls. Lead names and next steps are blurred.</figcaption>
+      </figure>
+    </div>
+  </div>
 
-  <h2>What runs on a schedule</h2>
-  <ul>
-    <li><b>Morning brief:</b> sorts two inboxes into needs-action and ignore, lists the day's calendar and deadlines, clears follow-up reminders once a reply arrives, and sends the result to my phone.</li>
-    <li><b>Job-search pipeline:</b> fetches postings, scores each against my CV, drafts tailored applications. A summary goes out every day, even when there is nothing to report.</li>
-    <li><b>Outreach engine:</b> screens prospects against a written customer profile and puts every message on a review page, so a person approves each send.</li>
-    <li><b>Writing checks:</b> an offline linter flags AI-sounding phrasing before anything is published, and any claim in a plan has to carry its source.</li>
-  </ul>
+  <section>
+    <div class="wrap">
+      <h2 data-reveal>How it runs</h2>
+      <p class="intro" data-reveal>The system stays private because it touches my inbox and my leads. This is how a working session moves through it.</p>
+      <div class="loop">
+        <div data-reveal>
+          <svg viewBox="0 0 360 470" role="img" aria-label="A working session: session start, skill, tool, debrief, weekly audit, rule fixed, then back into the skill.">
+            <defs>
+              <marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d251b"/></marker>
+              <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#836220"/></marker>
+            </defs>
+            <g font-size="15" fill="#0d251b">
+              <rect x="40" y="10" width="210" height="50" rx="4" fill="none" stroke="#0d251b"/><text x="58" y="31" font-weight="600">Session start</text><text x="58" y="49" font-size="13" fill="#55605a">hook brings up loose ends</text>
+              <rect x="40" y="88" width="210" height="50" rx="4" fill="#0d251b"/><text x="58" y="109" font-weight="600" fill="#f0ebdf">Skill</text><text x="58" y="127" font-size="13" fill="#c9cfc8">written procedure, checks</text>
+              <rect x="40" y="166" width="210" height="50" rx="4" fill="none" stroke="#0d251b"/><text x="58" y="187" font-weight="600">Tool</text><text x="58" y="205" font-size="13" fill="#55605a">Python script does the work</text>
+              <rect x="40" y="244" width="210" height="50" rx="4" fill="none" stroke="#836220" stroke-width="1.5"/><text x="58" y="265" font-weight="600" fill="#836220">Debrief</text><text x="58" y="283" font-size="13" fill="#55605a">what was slow or broke</text>
+              <rect x="40" y="322" width="210" height="50" rx="4" fill="none" stroke="#836220" stroke-width="1.5"/><text x="58" y="343" font-weight="600" fill="#836220">Weekly audit</text><text x="58" y="361" font-size="13" fill="#55605a">counts the open flags</text>
+              <rect x="40" y="400" width="210" height="50" rx="4" fill="#836220"/><text x="58" y="421" font-weight="600" fill="#fff">Rule fixed</text><text x="58" y="439" font-size="13" fill="#f3e6c8">flagged twice = fixed</text>
+            </g>
+            <g stroke="#0d251b" stroke-width="1.5" fill="none" marker-end="url(#ai)"><path d="M145 60V84"/><path d="M145 138V162"/></g>
+            <g stroke="#836220" stroke-width="1.5" fill="none" marker-end="url(#ab)"><path d="M145 216V240"/><path d="M145 294V318"/><path d="M145 372V396"/><path d="M250 425H320V113H256"/></g>
+            <text x="334" y="270" font-size="12" font-weight="600" letter-spacing=".08em" fill="#836220" transform="rotate(90 334 270)" text-anchor="middle">BACK INTO THE SKILL</text>
+          </svg>
+        </div>
+        <div class="steps">
+          <p data-reveal><b>Every session starts with the loose ends.</b> Hooks record each session and bring up what was left open at the start of the next one.</p>
+          <p data-reveal><b>Skills hold the procedure, tools do the work.</b> Each skill is a written procedure with a goal, checks that pass or fail, and rules that carry the reason behind them. The Python tools are built stdlib-first, so the core keeps working without Claude Code.</p>
+          <p class="br" data-reveal><b>The brass path keeps it improving.</b> Every skill ends with a short debrief of what was slow or broke. When the same problem is flagged twice, its rule gets fixed before the next use, and a weekly audit counts the open flags.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Public work</h2>
-  <table>
-    <tr><td><a href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">openGym</a></td><td>An open-source gym tracker with 25k+ stars. <a href="https://github.com/DuarteSantos8/openGym/commit/6164e9f" target="_blank" rel="noopener">My commit</a> mapping 12 more Hevy exercise titles to its catalogue is merged into main.</td></tr>
-    <tr><td><a href="https://github.com/theatosam/lead-research-agent" target="_blank" rel="noopener">lead-research-agent</a></td><td>Scores B2B prospects against a written client profile and drafts one email per qualified lead for a person to review, built in Python with Claude.</td></tr>
-    <tr><td><a href="https://github.com/theatosam/lead-capture-crm" target="_blank" rel="noopener">lead-capture-crm</a></td><td>Form to Google Sheets CRM to confirmation email to day 3 and day 7 follow-ups, with no duplicate sends, in Python and Flask.</td></tr>
-    <tr><td><a href="https://feedingforchrist.org" target="_blank" rel="noopener">feedingforchrist.org</a></td><td>Website and donor documents for a mission charity, live.</td></tr>
-  </table>
-  <p>More on <a href="https://github.com/theatosam" target="_blank" rel="noopener">GitHub</a>.</p>
+  <section>
+    <div class="wrap">
+      <h2 data-reveal>What it looks like</h2>
+      <p class="intro" data-reveal>Real screens from this week. Names, companies and message text are blurred.</p>
+      <div class="screens">
+        <figure class="phone-shot" data-reveal>
+          <div class="frame" style="background-image:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASoQACMAPu1qrlCppaQiqqgBMB2JZwDKABA3S/1e9HHP0qrD+LfAAP7j30eGYwjA3HtUa7CqR2Zu/IRbNrwRhdK0zxbfdyNE52mUDB18fCaMZjXWKrG+PxDHfCOiSMQd/Nx30eXV4fEAAA==)"><img src="/assets/work/brief-phone.webp" width="499" height="1080" loading="lazy" alt="The morning brief as a phone message: jobs to apply for, the outreach pipeline with counts, Ghana follow-ups. Names blurred."></div>
+          <figcaption>The morning brief as it arrives on my phone.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <div class="only-wide"><div class="frame" style="background-image:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoQABEAPu1iqk2ppaQiMAgBMB2JZQC7ABuYqgYbmacMAAD+50GBxAzpxBevgSvOEdFjIfSWVOJRC/+GINmeYtRR7vctFUYAAAA=)"><img src="/assets/work/jobdesk.webp" width="1400" height="1457" loading="lazy" alt="Application desk: a posting scored against the CV, a drafted note and the action buttons. Text blurred."></div></div>
+          <div class="only-phone hphone phone-shot"><div class="frame pframe" style="background-image:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwAAXBcS/+e0PQEAAP7fflmRqsLsu86uJuNM8395qlfgfeacTnrCP7MQAAAA)"><img src="/assets/work/jobdesk-phone.webp" data-tall="/assets/work/jobdesk-phone-tall.webp" width="828" height="1100" loading="lazy" alt="Application desk on a phone: a posting scored against the CV, a drafted note and the action buttons. Text blurred."></div></div>
+          <figcaption>The application desk: each posting scored against my CV, with a tailored note drafted for me to review and send.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <p>Email <a href="mailto:ato@theatosam.com">ato@theatosam.com</a> or find me on <a href="https://linkedin.com/in/theatosam" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  <section>
+    <div class="wrap">
+      <h2 data-reveal>What runs on a schedule</h2>
+      <ul class="rows">
+        <li data-reveal><b>Morning brief</b><span>Sorts two inboxes into needs-action and ignore, lists the day's calendar and deadlines, clears follow-up reminders once a reply arrives, and sends the result to my phone.</span></li>
+        <li data-reveal><b>Job-search pipeline</b><span>Fetches postings, scores each against my CV, drafts tailored applications. A summary goes out every day, even when there is nothing to report.</span></li>
+        <li data-reveal><b>Outreach engine</b><span>Screens prospects against a written customer profile and puts every message on a review page, so a person approves each send.</span></li>
+        <li data-reveal><b>Writing checks</b><span>An offline linter flags AI-sounding phrasing before anything is published, and any claim in a plan has to carry its source.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-reveal>Public work</h2>
+      <ul class="work">
+        <li data-reveal><a class="name" href="https://github.com/DuarteSantos8/openGym" target="_blank" rel="noopener">openGym</a><span>An open-source gym tracker with 25k+ stars. <a href="https://github.com/DuarteSantos8/openGym/commit/6164e9f" target="_blank" rel="noopener">My commit</a> mapping 12 more Hevy exercise titles to its catalogue is merged into main.</span></li>
+        <li data-reveal><a class="name" href="https://github.com/theatosam/lead-research-agent" target="_blank" rel="noopener">lead-research-agent</a><span>Scores B2B prospects against a written client profile and drafts one email per qualified lead for a person to review, built in Python with Claude.</span></li>
+        <li data-reveal><a class="name" href="https://github.com/theatosam/lead-capture-crm" target="_blank" rel="noopener">lead-capture-crm</a><span>Form to Google Sheets CRM to confirmation email to day 3 and day 7 follow-ups, with no duplicate sends, in Python and Flask.</span></li>
+        <li data-reveal><a class="name" href="https://feedingforchrist.org" target="_blank" rel="noopener">feedingforchrist.org</a><span>Website and donor documents for a mission charity, live.</span></li>
+      </ul>
+      <p class="more" data-reveal>More on <a href="https://github.com/theatosam" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2 data-reveal>Contact</h2>
+      <p>Email <a href="mailto:ato@theatosam.com">ato@theatosam.com</a> or find me on <a href="https://linkedin.com/in/theatosam" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="wrap"><a href="/">theatosam.com</a></footer>
+<a class="totop" href="#top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="/assets/motion.js?v=1" defer></script>
 </body>
 </html>
