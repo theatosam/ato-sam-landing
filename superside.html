@@ -1,28 +1,81 @@
-<meta charset=utf8><title>First 30 days: AI Enablement and Learning | Ato Sam</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><style>@page{size:A4;margin:17mm 20mm}html{background:#fff}body{max-width:760px;margin:0 auto!important;padding:32px 20px}@media(max-width:520px){td{display:block;width:auto!important;padding:3px 0;border:0}tr{display:block;border-top:1px solid #c5cbd8;padding:8px 0}}body{font-family:Calibri,Arial,sans-serif;font-size:11.3pt;line-height:1.5;color:#1a1a1a;margin:0}
-.top{border-bottom:1.5px solid #1f2a44;padding-bottom:9px;margin-bottom:22px}.top strong{font-size:20pt;color:#1f2a44}.top span{display:block;font-size:10.5pt;color:#444;margin-top:3px}
-p{margin:0 0 12px}h2{font-size:12.5pt;margin:18px 0 6px;color:#1f2a44}h1{font-size:18pt;line-height:1.2;margin:0 0 8px;color:#1f2a44}a{color:#1f2a44}ul{margin:4px 0 9px;padding-left:18px}li{margin-bottom:3px}body{font-size:10.1pt;line-height:1.34}h1{font-size:16pt}h2{margin:12px 0 4px}.top{margin-bottom:14px}ul{margin:2px 0 6px}p{margin:0 0 8px}
-table{width:100%;border-collapse:collapse;margin-top:6px}td{border-top:1px solid #c5cbd8;padding:7px 10px 7px 0;vertical-align:top}td:first-child{font-weight:700;color:#1f2a44;width:62px}td:nth-child(2){width:118px;font-weight:700}
-.box{background:#f2f4f8;padding:10px 14px;margin:8px 0 4px}.box p{margin:0 0 6px}@media(max-width:520px){table{font-size:inherit}td{display:block;width:auto!important;padding:2px 0!important;border:0!important}tr{display:block;border-top:1px solid #c5cbd8;padding:8px 0}}</style><div class=top><strong>Ato Kwansah Sam</strong><span>Accra, Ghana | ato@theatosam.com | linkedin.com/in/theatosam | github.com/theatosam</span></div>
-<h1>AI Enablement and Learning: my first 30 days</h1>
-<p>For the Learning Enablement and Transformation team at Superside. My guesses from the posting, to test against what the team actually sees.</p>
-<h2>What the role is solving, as I read it</h2>
-<ul><li><b>Onboarding without a live session:</b> new joiners across 13 time zones need answers when nobody is awake to give them.</li>
-<li><b>Knowledge that goes stale:</b> pages stay trusted only if someone owns them and checks them on a date.</li>
-<li><b>Admin that eats build time:</b> enrolments, reminders and reports done by hand take the hours that should go to new learning.</li></ul>
-<h2>The first prototype I would build</h2>
-<div class=box><p><b>An onboarding helper on Claude.</b> Loaded with the onboarding pages, it answers a new joiner's question and links the page the answer came from. When it can't find an answer, it says so and logs the question.</p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First 30 days: AI Enablement and Learning, for Superside | Ato Sam</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0A211F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0A211F;--lime:#e0fe94;--bg:#f6f7f5;--mut:#4d5c59;--line:rgba(10,33,31,.14);--w:820px;--pad:clamp(20px,5vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--g);font:400 18px/1.6 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--g);text-underline-offset:4px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.hero{background:var(--g);color:var(--bg);padding:clamp(28px,6vw,56px) 0 clamp(44px,8vw,80px)}
+.lab{font:500 13px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;opacity:.75}
+.logo{display:block;width:min(300px,70vw);height:auto;color:var(--bg);margin:14px 0 clamp(36px,7vw,64px)}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem);max-width:15ch}
+.hero h1 em{color:var(--lime)}
+.hero .sub{font-size:clamp(1.05rem,2.4vw,1.2rem);opacity:.85;max-width:52ch;margin-top:20px}
+.by{margin-top:28px;font-size:15px;opacity:.75}
+section{padding:clamp(44px,7vw,72px) 0 0}
+h2{font-size:clamp(1.7rem,4.4vw,2.4rem);margin-bottom:22px}
+.intro{color:var(--mut);max-width:58ch}
+.probs,.weeks,.meas{list-style:none}
+.probs li{display:grid;grid-template-columns:44px 1fr;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.pn{font:700 1.4rem/1.2 "Inter Tight",sans-serif;color:var(--g)}
+h3{font-size:1.25rem;margin-bottom:6px}
+.probs p,.weeks p,.meas p{color:var(--mut)}
+.proto{background:var(--g);color:var(--bg);border-radius:20px;padding:clamp(24px,5vw,40px)}
+.proto h2{color:var(--bg)}.proto p{opacity:.88;margin-bottom:14px;max-width:58ch}
+.proto .done{opacity:1;background:rgba(224,254,148,.1);border-left:3px solid var(--lime);padding:14px 16px;border-radius:0 10px 10px 0;margin:22px 0 0}
+.done span{display:block;font:600 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.proto .done span{color:var(--lime)}
+.wk{display:grid;grid-template-columns:72px 1fr;gap:6px;padding:24px 0;border-top:1px solid var(--line)}
+.wn{font:700 2.2rem/1 "Inter Tight",sans-serif;color:var(--g);background:var(--lime);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem}
+.weeks .done{color:var(--g);margin-top:10px;font-weight:500}
+.weeks .done span{color:var(--mut)}
+.meas li{padding:18px 0;border-top:1px solid var(--line)}
+.ml{display:block;font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.why p{max-width:60ch;margin-bottom:14px}
+.gap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:8px}
+footer{margin-top:clamp(56px,8vw,88px);border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px;color:var(--mut)}
+footer b{color:var(--g)}footer p{margin-bottom:6px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:up .7s cubic-bezier(.16,1,.3,1) both}.hero .wrap>*:nth-child(2){animation-delay:.06s}.hero .wrap>*:nth-child(3){animation-delay:.12s}.hero .wrap>*:nth-child(4){animation-delay:.18s}.hero .wrap>*:nth-child(5){animation-delay:.24s}.hero .wrap>*:nth-child(6){animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}}
+@media(min-width:760px){.wk{grid-template-columns:96px 1fr}.wn{width:68px;height:68px}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="lab">Prepared for</div>
+<svg role='img' aria-label='Superside' class='logo' viewBox='0 0 160 32' xmlns='http://www.w3.org/2000/svg'>     <path       fill='currentColor'       d='M83.8867 15.1651C83.9178 9.52062 80.188 5.75866 74.7988 5.75866C69.1232 5.75866 65.0105 9.9679 65.0105 15.6114C65.0105 21.2548 69.1875 25.5284 74.9586 25.5284C79.2312 25.5284 82.6434 23.2318 83.8223 19.0547H79.8051C79.199 20.8407 77.4462 21.7654 75.1496 21.7654C71.9615 21.7654 69.7614 19.7884 69.3785 16.919H83.7268C83.8223 16.3129 83.8867 16.0265 83.8867 15.1651ZM69.5383 13.5389C70.1755 11.0192 72.1836 9.45732 74.7677 9.45732C77.3517 9.45732 79.3266 11.0835 79.7096 13.5389H69.5383ZM150.981 21.7644C147.793 21.7644 145.592 19.7874 145.209 16.9179H159.558C159.654 16.3119 159.717 16.0254 159.717 15.1641C159.749 9.51958 156.019 5.75763 150.631 5.75763C144.954 5.75763 140.841 9.96687 140.841 15.6103C140.841 21.2538 145.018 25.5274 150.789 25.5274C155.062 25.5274 158.475 23.2307 159.654 19.0537H155.636C155.031 20.8397 153.276 21.7644 150.981 21.7644ZM150.598 9.45628C153.213 9.45628 155.157 11.0825 155.54 13.5379H145.369C146.007 11.0181 148.016 9.45628 150.598 9.45628ZM134.783 8.33962C133.22 6.71342 131.084 5.75659 128.596 5.75659C123.336 5.75659 119.254 9.998 119.254 15.7058C119.254 21.4136 123.463 25.5263 128.596 25.5263C131.053 25.5263 133.22 24.5695 134.783 22.9433V25.1361H139.023V0.402676H134.783V8.34066V8.33962ZM129.139 21.6378C125.887 21.6378 123.559 19.1824 123.559 15.7068C123.559 12.2313 125.887 9.77592 129.139 9.77592C132.392 9.77592 134.815 12.1981 134.815 15.7068C134.815 19.2156 132.455 21.6378 129.139 21.6378ZM117.803 2.48654C117.803 3.91971 116.772 4.95127 115.339 4.95127C113.906 4.95127 112.846 3.94877 112.846 2.5156C112.846 1.08242 113.877 0.0508677 115.339 0.0508677C116.8 0.0508677 117.803 1.05336 117.803 2.48654ZM113.299 6.16547H117.349V25.1382H113.299V6.16651V6.16547ZM103.91 9.23419C101.614 9.23419 101.199 10.7006 101.199 11.4021C101.199 12.359 101.933 12.9962 103.941 13.5067L106.236 14.1128C109.744 15.0696 111.37 16.7913 111.37 19.5331C111.338 23.1041 108.501 25.5274 104.482 25.5274C100.464 25.5274 97.1806 23.5182 96.7344 19.2457H100.21C100.624 21.095 102.091 22.0518 104.227 22.0518C106.204 22.0518 107.352 21.1593 107.352 19.8839C107.352 18.8316 106.587 18.1944 104.61 17.6516L102.378 17.0134C99.1576 16.0887 97.2439 14.5258 97.2439 11.5287C97.2439 7.83007 100.178 5.75763 103.844 5.75763C107.511 5.75763 110.668 8.14867 111.306 11.3699L111.401 11.8484H107.671L107.575 11.5931C107.033 10.1578 105.758 9.23316 103.909 9.23316L103.91 9.23419ZM96.6348 9.91394C96.6348 9.91394 95.8128 9.64827 94.7263 9.64827C91.7603 9.64827 89.8799 11.5536 89.8799 14.6462V25.1372H85.6706V6.16651H89.8799V8.39878C91.092 6.64493 92.7493 5.7597 94.7585 5.7597C95.7174 5.7597 96.6348 6.04717 96.6348 6.04717V9.91601V9.91394ZM60.7358 8.48699C59.0453 6.73729 56.6864 5.75036 54.231 5.75036C51.7756 5.75036 49.5434 6.8006 48.0126 8.74125V6.16444H43.8034V32H48.0126V22.6143C49.5755 24.4917 51.7113 25.5408 54.231 25.5408C59.2362 25.5408 63.4133 21.5952 63.4133 15.6466C63.4133 12.8457 62.4565 10.301 60.7358 8.48699ZM53.625 21.6274C50.3726 21.6274 48.0126 19.146 48.0126 15.6466C48.0126 12.1472 50.3726 9.66487 53.5928 9.66487C56.813 9.66487 59.2051 12.2417 59.2051 15.6466C59.2051 19.0516 56.9085 21.6274 53.625 21.6274ZM41.2525 25.1372H36.98V23.4549C35.7679 24.7936 34.0462 25.5274 31.9737 25.5274C27.7967 25.5274 24.6719 22.6579 24.6719 17.9702V10.2139H28.9444V17.4929C28.9444 20.4578 30.7938 21.6066 32.8984 21.6066C35.4171 21.6066 36.98 19.8528 36.98 17.0466V6.16547H41.2525V25.1382V25.1372ZM23.0644 18.595C23.3726 23.072 19.3948 25.5554 16.3229 25.5481C14.8524 25.545 13.2449 24.9649 11.9072 24.035L9.78078 22.5593C8.13589 21.4364 7.66474 21.2434 7.04415 21.2413C5.54144 21.2372 4.568 22.2905 4.66244 23.6656C4.69565 24.145 4.71329 24.529 5.14501 25.106L0.579807 25.0946C0.24149 24.4543 0.0588402 23.6863 0.01214 23.0149C-0.205794 19.8497 2.53084 16.8826 6.5813 16.892C8.24797 16.8961 9.98107 17.4119 11.3561 18.4061L14.3802 20.5875C14.9624 20.9725 15.4325 21.1656 16.0863 21.1676C17.9813 21.1718 18.6507 19.5113 18.576 18.4237C18.5272 17.7201 18.1567 17.0798 17.5382 16.6305L11.5523 12.2355C9.86795 11.0161 8.84988 9.03183 8.70667 6.95315C8.39949 2.47616 12.3763 -0.00724858 15.4481 1.58926e-05C16.9186 0.00312924 18.5262 0.583249 19.8639 1.5131L21.9903 2.98883C23.6352 4.11171 24.1063 4.30473 24.7269 4.30577C26.2296 4.30992 27.0287 3.25657 26.9343 1.88151C26.9011 1.40206 26.8834 1.01808 26.4517 0.441073L31.0169 0.452489C31.3552 1.0928 32.0225 5.0125 29.2599 7.24581C25.5343 10.2574 21.7879 8.13518 20.4139 7.13995L17.3898 4.95853C16.8076 4.57352 16.3375 4.38049 15.6837 4.37842C13.7887 4.37426 13.1193 6.03471 13.192 7.09014C13.2407 7.79375 13.6133 8.46623 14.1996 8.91456L20.2177 13.3096C21.9 14.4968 22.9222 16.5454 23.0633 18.5919L23.0644 18.595Z'     />   </svg>
+<div class="lab" style="margin-bottom:14px">AI Enablement and Learning Specialist</div>
+<h1>My first <em>30 days</em> on the Learning team</h1>
+<p class="sub">For the Learning Enablement and Transformation team. These are my guesses from the posting, to test against what the team actually sees.</p>
+<p class="by">A proposal by Ato Sam</p>
+</div></header>
+<main class="wrap">
+<section><h2>What the role is solving, as I read it</h2><ol class="probs"><li><span class="pn">1</span><div><h3>Onboarding without a live session</h3><p>New joiners across 13 time zones need answers when nobody is awake to give them.</p></div></li><li><span class="pn">2</span><div><h3>Knowledge that goes stale</h3><p>Pages stay trusted only if someone owns them and checks them on a date.</p></div></li><li><span class="pn">3</span><div><h3>Admin that eats build time</h3><p>Enrolments, reminders and reports done by hand take the hours that should go to new learning.</p></div></li></ol></section>
+<section><div class="proto">
+<div class="lab" style="margin-bottom:12px">The first prototype</div>
+<h2>An onboarding helper on Claude</h2>
+<p>Loaded with the onboarding pages, it answers a new joiner's question and links the page the answer came from. When it can't find an answer, it says so and logs the question.</p>
 <p>The log becomes the list of pages to write next, so the knowledge base grows from real questions, not guesses.</p>
-<p><b>Done when:</b> every answer links its source page; unanswered questions land in one weekly list; the learning lead reviews that list before anything is rolled out wider.</p></div>
-<h2>Four weeks</h2>
-<table>
-<tr><td>Week 1<td>Listen<td>Walk the current onboarding path in Sana and Notion as a new joiner would. Talk to the learning lead and five recent joiners. List where people got stuck and which admin tasks repeat most.</tr>
-<tr><td>Week 2<td>Prototype<td>Build the helper on the 20 most common onboarding questions. Give each page it draws on an owner and a review date.</tr>
-<tr><td>Week 3<td>Automate one loop<td>Pick the admin task that eats the most hours (enrolment, reminders or reporting) and automate it with a log, so every run can be checked.</tr>
-<tr><td>Week 4<td>Hand over<td>Write it up so anyone on the team can run it, send the first weekly report, and agree with the learning lead what to build next.</tr>
-</table>
-<h2>How I would know it worked</h2>
-<p>More new-joiner questions answered with a source link each week; pages past their review date trending to zero; hours of manual admin removed, counted before and after.</p>
-<h2>Why I work this way</h2>
+<p class="done"><span>Done when</span>Every answer links its source page. Unanswered questions land in one weekly list, and the learning lead reviews it before anything is rolled out wider.</p>
+</div></section>
+<section><h2>Four weeks</h2><ol class="weeks"><li class="wk"><div class="wn">01</div><div><h3>Listen</h3><p>Walk the current onboarding path in Sana and Notion as a new joiner would. Talk to the learning lead and five recent joiners.</p><p class="done"><span>Done when</span>A list of where people got stuck and which admin tasks repeat most.</p></div></li><li class="wk"><div class="wn">02</div><div><h3>Prototype</h3><p>Build the onboarding helper on the 20 most common questions. Give each page it draws on an owner and a review date.</p><p class="done"><span>Done when</span>The helper answers those 20 with a source link.</p></div></li><li class="wk"><div class="wn">03</div><div><h3>Automate one loop</h3><p>Pick the admin task that eats the most hours (enrolment, reminders or reporting) and automate it with a log.</p><p class="done"><span>Done when</span>Every run can be checked in the log.</p></div></li><li class="wk"><div class="wn">04</div><div><h3>Hand over</h3><p>Write it up so anyone on the team can run it, and send the first weekly report.</p><p class="done"><span>Done when</span>The learning lead agrees what to build next.</p></div></li></ol></section>
+<section><h2>How I would know it worked</h2><ul class="meas"><li><span class="ml">Answered with a source</span><p>Share of new-joiner questions the helper answers with a link to the page, week on week.</p></li><li><span class="ml">Pages past review date</span><p>Trending to zero, because every page has an owner and a date.</p></li><li><span class="ml">Admin hours removed</span><p>Counted before and after, for the loop automated in week 3.</p></li></ul></section>
+<section class="why"><h2>Why I work this way</h2>
 <p>Every skill in my own Claude system ends with a short debrief of what was slow or broke, and a rule is fixed once the same problem is flagged twice. I would bring that loop to the team's learning resources: the people using them report the friction, and the fixes follow.</p>
-<p><b>The gap:</b> I have not used Sana or Notion, so week 1 doubles as my own onboarding. A new joiner's eyes are the right ones for finding where the path breaks.</p>
-<p>Happy to test any of this on a short call.</p>
+<p class="gap"><b>The gap:</b> I have not used Sana or Notion, so week 1 doubles as my own onboarding. A new joiner's eyes are the right ones for finding where the path breaks.</p>
+<p style="margin-top:22px">Happy to test any of this on a short call.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<p><b>Ato Sam</b> · Accra, Ghana · <a href="mailto:ato@theatosam.com">ato@theatosam.com</a> · <a href="https://theatosam.com/work" target="_blank" rel="noopener">theatosam.com/work</a> · <a href="https://linkedin.com/in/theatosam" target="_blank" rel="noopener">LinkedIn</a></p>
+<p>An application by Ato Sam. Not made by or affiliated with Superside; the logo shows who it was written for.</p>
+</div></footer>
+</body></html>
