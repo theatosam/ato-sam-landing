@@ -26,8 +26,9 @@ jobs:
       - name: Is the newest letter already on the page?
         id: check
         run: |
-          newest=$(curl -fsSL --retry 3 -A "theatosam.com letters sync" https://theatosam.substack.com/feed \
-            | grep -o '<link>https://theatosam.substack.com/p/[^<]*' | head -1 | sed 's/<link>//')
+          code=$(curl -sSL --retry 3 -A "theatosam.com letters sync" -o feed.xml -w "%{http_code}" https://theatosam.substack.com/feed || true)
+          echo "feed http: $code"
+          newest=$(grep -o '<link>https://theatosam.substack.com/p/[^<]*' feed.xml | head -1 | sed 's/<link>//')
           echo "newest: $newest"
           if [ -z "$newest" ]; then echo "feed unreadable"; exit 1; fi
           if grep -qF "$newest" index.html; then
