@@ -19,6 +19,7 @@ import html
 import io
 import re
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -36,10 +37,16 @@ END = "<!-- END LETTERS"
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, tries: int = 3) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except OSError:  # URLError and timeouts are OSError subclasses
+            if attempt == tries:
+                raise
+            time.sleep(5 * attempt)
 
 
 def first_line(content_html: str, limit: int = 180) -> str:
