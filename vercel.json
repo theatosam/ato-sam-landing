@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node scripts/site-counter.mjs . theatosam.com",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
