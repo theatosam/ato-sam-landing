@@ -134,16 +134,7 @@
 
   /* only with a real mouse */
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  $('[data-magnet]').forEach(function (b) {
-    var zone = 70;
-    addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect(), ox = b._x || 0, oy = b._y || 0;
-      var cx = r.left - ox + r.width / 2, cy = r.top - oy + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy;
-      var inside = Math.abs(dx) < r.width / 2 + zone && Math.abs(dy) < r.height / 2 + zone;
-      b._x = inside ? Math.max(-12, Math.min(12, dx * 0.16)) : 0; b._y = inside ? Math.max(-9, Math.min(9, dy * 0.22)) : 0;
-      b.style.transform = inside ? 'translate(' + b._x.toFixed(1) + 'px,' + b._y.toFixed(1) + 'px)' : '';
-    }, { passive: true });
-  });
+  /* no magnetic buttons (Ato, 17 Dec 2026: none on any site we build) */
   $('[data-spot]').forEach(function (s) {
     s.addEventListener('pointermove', function (e) {
       var r = s.getBoundingClientRect(); s.style.setProperty('--mx', e.clientX - r.left + 'px'); s.style.setProperty('--my', e.clientY - r.top + 'px');
